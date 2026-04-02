@@ -2,11 +2,22 @@ import { Contact } from "../Models/Contact.js";
 
 // get all contacts
 export const getAllContact = async (req, res) => {
-  const userContact = await Contact.find();
-  if (!userContact) {
-    return res.json({ message: "No contact found", success: false });
+  try {
+    const userContact = await Contact.find();
+
+    if (!userContact || userContact.length === 0) {
+      return res.json({ message: "No contact found", success: false });
+    }
+
+    res.json({
+      message: "All contacts fetched",
+      success: true,
+      userContact,
+    });
+  } catch (error) {
+    console.error("ERROR:", error);
+    res.status(500).json({ message: "Server Error", error: error.message });
   }
-  res.json({ message: "All contacts fetched", success: true, userContact });
 };
 
 // getContactById
